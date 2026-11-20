@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Send, Loader2, Sparkles } from 'lucide-react';
+import { toast } from 'sonner';
+import { GOOGLE_SCRIPT_URL } from '../config';
 
 interface Wish {
   id: string;
@@ -24,20 +26,44 @@ export const WishesSection: React.FC = () => {
   const [formData, setFormData] = useState({ name: '', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  // Load wishes already saved in the "Wishes" sheet
+  useEffect(() => {
+    if (!GOOGLE_SCRIPT_URL) return;
+    let cancelled = false;
+    fetch(`${GOOGLE_SCRIPT_URL}?action=wishes`)
+      .then((res) => res.json())
+      .then((data: { ok: boolean; wishes?: { name: string; message: string; timestamp: string }[] }) => {
+        if (cancelled || !data.ok || !data.wishes) return;
+        const loaded = data.wishes.map((w, i) => ({
+          id: `sheet-${i}`,
+          name: w.name,
+          message: w.message,
+          createdAt: new Date(w.timestamp),
+        }));
+        setWishes((prev) => [...prev.filter((p) => !p.id.startsWith('sheet-')), ...loaded]);
+      })
+      .catch((err) => console.warn('Could not load wishes:', err));
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.message) return;
     setIsSubmitting(true);
 
     try {
-      // Send data to Google Sheets
-      const scriptUrl = 'https://script.google.com/macros/s/AKfycbyay20jbF63BRUj8JGGbUbYkYS3Us-DpLZc2Hs34si_qKJgxs_81xpNBniXsBNFsYOt7g/exec';
-      const payload = new FormData();
-      payload.append('sheet', 'Wishes');
-      payload.append('name', formData.name);
-      payload.append('message', formData.message);
+      if (!GOOGLE_SCRIPT_URL) throw new Error('Google Apps Script URL is not configured (VITE_GOOGLE_APPS_SCRIPT_URL).');
 
-      await fetch(scriptUrl, {
+      // Send data to the "Wishes" sheet
+      const payload = new URLSearchParams({
+        sheet: 'Wishes',
+        name: formData.name.trim(),
+        message: formData.message.trim(),
+      });
+
+      await fetch(GOOGLE_SCRIPT_URL, {
         method: 'POST',
         mode: 'no-cors',
         body: payload,
@@ -55,6 +81,7 @@ export const WishesSection: React.FC = () => {
       setFormData({ name: '', message: '' });
     } catch (error) {
       console.error('Error submitting wish: ', error);
+      toast.error('Sorry, we could not share your blessing. Please try again.');
     } finally {
       setIsSubmitting(false);
     }

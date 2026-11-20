@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { CheckCircle, Loader2, Heart, Sparkles } from 'lucide-react';
+import { toast } from 'sonner';
+import { GOOGLE_SCRIPT_URL, getGuestDisplayName } from '../config';
 
 export const RSVPForm: React.FC = () => {
   const [formData, setFormData] = useState({
-    fullName: '',
+    fullName: getGuestDisplayName() ?? '',
+    attendance: 'Yes',
     guests: '1',
     dietaryNotes: '',
   });
@@ -15,24 +18,25 @@ export const RSVPForm: React.FC = () => {
     setStatus('loading');
 
     try {
-      const scriptUrl = 'https://script.google.com/macros/s/AKfycbyay20jbF63BRUj8JGGbUbYkYS3Us-DpLZc2Hs34si_qKJgxs_81xpNBniXsBNFsYOt7g/exec';
-      const payload = new FormData();
-      payload.append('sheet', 'RSVP');
-      payload.append('name', formData.fullName);
-      payload.append('guests', formData.guests);
-      payload.append('dietary', formData.dietaryNotes);
-      payload.append('attendance', 'Yes');
+      if (!GOOGLE_SCRIPT_URL) throw new Error('Google Apps Script URL is not configured (VITE_GOOGLE_APPS_SCRIPT_URL).');
 
-      await fetch(scriptUrl, {
-        method: 'POST',
-        mode: 'no-cors',
-        body: payload,
+      const payload = new URLSearchParams({
+        sheet: 'RSVP',
+        name: formData.fullName.trim(),
+        attendance: formData.attendance,
+        guests: formData.attendance === 'Yes' ? formData.guests : '0',
+        dietary: formData.dietaryNotes.trim(),
+        invitedAs: getGuestDisplayName() ?? '',
       });
 
+      // no-cors + urlencoded body = "simple" request Apps Script always accepts
+      await fetch(GOOGLE_SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: payload });
+
       setStatus('success');
-      setFormData({ fullName: '', guests: '1', dietaryNotes: '' });
+      setFormData({ fullName: '', attendance: 'Yes', guests: '1', dietaryNotes: '' });
     } catch (error) {
       console.error('Error sending RSVP: ', error);
+      toast.error('Sorry, we could not send your response. Please try again.');
       setStatus('error');
     }
   };
@@ -121,6 +125,30 @@ export const RSVPForm: React.FC = () => {
                 </div>
 
                 <div>
+                  <label className="block text-[10px] uppercase tracking-[0.2em] font-bold text-stone-500 mb-3 ml-2">Will You Attend?</label>
+                  <div className="grid grid-cols-2 gap-3">
+                    {[
+                      { value: 'Yes', label: 'Joyfully Accept' },
+                      { value: 'No', label: 'Regretfully Decline' },
+                    ].map((opt) => (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        onClick={() => setFormData({ ...formData, attendance: opt.value })}
+                        className={`px-4 py-3 rounded-full border text-[10px] sm:text-[11px] uppercase tracking-[0.15em] font-bold transition-all duration-300 ${
+                          formData.attendance === opt.value
+                            ? 'bg-stone-800 text-brand-champagne border-stone-800 shadow-md'
+                            : 'bg-white/80 text-stone-500 border-stone-200/60 hover:border-brand-beige-deep/40'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {formData.attendance === 'Yes' && (
+                <div>
                   <label className="block text-[10px] uppercase tracking-[0.2em] font-bold text-stone-500 mb-3 ml-2">Number of Guests</label>
                   <div className="relative group">
                     <select
@@ -138,6 +166,7 @@ export const RSVPForm: React.FC = () => {
                     </div>
                   </div>
                 </div>
+                )}
 
                 <div>
                   <label className="block text-[10px] uppercase tracking-[0.2em] font-bold text-stone-500 mb-3 ml-2">Dietary Notes (Optional)</label>
@@ -158,7 +187,7 @@ export const RSVPForm: React.FC = () => {
                     {status === 'loading' ? (
                       <Loader2 className="w-5 h-5 animate-spin" />
                     ) : (
-                      'Confirm Attendance'
+                      'Send Response'
                     )}
                   </button>
                 </div>

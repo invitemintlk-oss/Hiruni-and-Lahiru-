@@ -1,17 +1,25 @@
-1. Open your Google Sheet and create two tabs named RSVP and WISH.
-2. Open Extensions > Apps Script.
-3. Replace script content with code from google-apps-script/code.gs.
-4. Click Deploy > New deployment.
-5. Select type: Web app.
-6. Execute as: Me.
-7. Who has access: Anyone.
-8. Deploy and copy the Web App URL.
-9. In your project root, create a file named .env with:
+## Google Sheets setup (RSVP + Wishes)
 
-VITE_GOOGLE_APPS_SCRIPT_URL=YOUR_WEB_APP_URL
+Spreadsheet: https://docs.google.com/spreadsheets/d/1pxw5sAPMy2fkcyWKofcXNabvQ0IK1L5_QXMt70qaZzg/edit
 
-10. Restart Vite dev server.
+1. Open the sheet → **Extensions → Apps Script**.
+2. Replace everything in `Code.gs` with the contents of `code.ts` (project root) — same as `google-apps-script/code.gs`.
+3. Select the `setup` function and click **▶ Run** once. Approve the permissions.
+   This creates the **RSVP** and **Wishes** tabs with formatted headers.
+   (They are also auto-created on the first submission.)
+4. **Deploy → New deployment** → type **Web app**
+   - Execute as: **Me**
+   - Who has access: **Anyone**
+5. Copy the Web App URL (ends in `/exec`).
+6. Add it to the website:
+   - Local: create `.env` in the project root with
+     `VITE_GOOGLE_APPS_SCRIPT_URL=https://script.google.com/macros/s/XXXX/exec`
+   - Vercel: Project → Settings → Environment Variables → same name/value, then redeploy.
+
+Sheet columns:
+- **RSVP**: Timestamp | Full Name | Attendance | Guests | Dietary Notes | Invited As
+- **Wishes**: Timestamp | Name | Message
 
 Notes:
-- If you update Apps Script code later, redeploy a new version.
-- The frontend sends RSVP to sheet RSVP and wishes to sheet WISH.
+- After editing the script, use **Deploy → Manage deployments → Edit → New version** so the URL stays the same.
+- Test: open `<WEB_APP_URL>?action=wishes` in a browser — it should return JSON.
