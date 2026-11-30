@@ -2,15 +2,15 @@
 @import "tailwindcss";
 
 @theme {
-  /* Royal Maroon & Emerald Color Palette */
-  --color-brand-beige: #097969; /* Rich Emerald */
-  --color-brand-beige-deep: #722F37; /* Deep Maroon / Wine */
-  --color-brand-champagne: #FDFBF7; /* Ivory */
-  --color-brand-ivory: #FAF9F6; /* Cream */
-  --color-brand-gold: #D4AF37; /* Metallic Gold */
-  --color-brand-gold-light: #F3E5AB;
-  --color-brand-mocha: #3B1C22; /* Very dark maroon for text */
-  --color-brand-sand: #EAE3D2; /* Light Sand */
+  /* Sage Olive, Champagne & Antique Gold Palette */
+  --color-brand-beige: #7A7444; /* Sage Olive */
+  --color-brand-beige-deep: #6B5B2E; /* Deep Olive Bronze */
+  --color-brand-champagne: #FBF8F0; /* Champagne */
+  --color-brand-ivory: #F8F4EA; /* Cream */
+  --color-brand-gold: #B8973F; /* Antique Gold Foil */
+  --color-brand-gold-light: #EADFBF;
+  --color-brand-mocha: #3A3021; /* Dark mocha-brown for text */
+  --color-brand-sand: #E8DFC8; /* Light Sand */
 
   --font-serif: "Cormorant Garamond", serif;
   --font-display: "Great Vibes", cursive;
@@ -67,8 +67,8 @@ html, body {
   color: var(--color-brand-mocha) !important;
 }
 .text-stone-500 {
-  color: #722F37 !important; /* Maroon */
+  color: #6B5B2E !important; /* Olive Bronze */
 }
 .text-stone-400 {
-  color: #097969 !important; /* Emerald */
+  color: #7A7444 !important; /* Sage Olive */
 }

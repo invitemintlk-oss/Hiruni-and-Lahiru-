@@ -10,7 +10,7 @@ export const WEDDING = {
   },
   groom: {
     name: 'Lahiru',
-    father: 'Mr. Jayarathne Kottage',
+    father: 'Mr. Jayarathna Kottage',
     mother: 'Mrs. Ramani Thusharika',
   },
 
