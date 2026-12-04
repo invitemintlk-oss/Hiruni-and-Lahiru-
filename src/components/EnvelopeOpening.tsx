@@ -29,7 +29,7 @@ export function EnvelopeOpening({ onComplete, onMusicStart }: { onComplete: () =
           width: 100%;
           min-height: 100%;
           margin: 0;
-          background: #F8F4EA;
+          background: #EEF3E4;
         }
 
         .scene {
@@ -39,7 +39,7 @@ export function EnvelopeOpening({ onComplete, onMusicStart }: { onComplete: () =
           align-items: center;
           justify-content: center;
           padding: 20px;
-          background: radial-gradient(ellipse at 30% 20%, #FFFFFF 0%, #F8F4EA 40%, #E8DFC8 100%);
+          background: radial-gradient(ellipse at 30% 20%, #FFFFFF 0%, #EEF3E4 40%, #D9E4C8 100%);
           perspective: 1500px;
           overflow: hidden;
           font-family: "Cormorant Garamond", serif;
@@ -96,7 +96,7 @@ export function EnvelopeOpening({ onComplete, onMusicStart }: { onComplete: () =
         .card-container {
           position: absolute;
           inset: 0;
-          background: linear-gradient(180deg, #FFFFFF 0%, #F8F4EA 50%, #FBF8F0 100%);
+          background: linear-gradient(180deg, #FAFCF5 0%, #EEF4E4 50%, #F4F8EC 100%);
           border-radius: 6px;
           z-index: 2;
           overflow: hidden;
@@ -239,6 +239,7 @@ export function EnvelopeOpening({ onComplete, onMusicStart }: { onComplete: () =
           width: 66%;
           height: 100%;
           background: linear-gradient(135deg, #7A7444 0%, #6B5B2E 50%, #3A3021 100%);
+          background-color: #E6EED8;
           background-image: url("https://www.transparenttextures.com/patterns/cream-paper.png");
           border-right: 1px solid rgba(184,151,63,0.3);
           box-shadow: 10px 0 30px -10px rgba(58,48,33,0.2);
@@ -411,7 +412,7 @@ export function EnvelopeOpening({ onComplete, onMusicStart }: { onComplete: () =
               </svg>
 
               <div className="text-eyebrow">
-                {guestName ? `Dear ${guestName},` : 'Promise of Love'}
+                {guestName ? `Dear ${guestName},` : 'We are getting married'}
               </div>
 
               <div className="divider">
