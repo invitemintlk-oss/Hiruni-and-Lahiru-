@@ -85,18 +85,22 @@ export function buildInviteLink(baseUrl: string, displayName: string): string {
 }
 
 export function buildInviteMessage(displayName: string, link: string): string {
-  return `Dear ${displayName} ❤️
+  return `Dear ${displayName}
 
-With joyful hearts, we warmly invite you to celebrate one of the most special days of our lives as we begin our journey together.
+Together, let us celebrate the beginning of forever 💍♥️
 
-Please view our wedding invitation and all the event details through the link below 🌐:
+With the blessings of our beloved families, we joyfully invite you to be part of one of the most precious moments of our lives as we begin our journey together.
 
-${link}
+Your presence and blessings would make our special day even more memorable.
 
-Your presence would truly mean the world to us, and we would be honored to celebrate this beautiful moment together.
+Please find our wedding invitation and celebration details through the link below:
+
+🌸${link}
+
+We look forward to sharing this beautiful occasion with you.
 
 With love,
-❤️ ${WEDDING.groom.name} & ${WEDDING.bride.name}`;
+${WEDDING.groom.name} & ${WEDDING.bride.name} 🤍`;
 }
 
 /**
