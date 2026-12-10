@@ -24,7 +24,7 @@ export function FloatingParticles() {
           style={{
             top: `${p.top}%`,
             left: `${p.left}%`,
-            background: `radial-gradient(circle, #B8973F 0%, transparent 80%)`,
+            background: `radial-gradient(circle, #C4927A 0%, transparent 80%)`,
           }}
           animate={{
             y: [-20, -100, -20],

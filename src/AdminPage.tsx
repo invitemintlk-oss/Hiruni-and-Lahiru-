@@ -48,7 +48,7 @@ export function AdminPage() {
   return (
     <div className="min-h-screen bg-brand-ivory py-12 px-4 sm:px-6 font-sans text-stone-800 flex items-start sm:items-center justify-center">
       <Toaster position="top-center" />
-      <div className="w-full max-w-lg bg-white rounded-2xl shadow-[0_8px_30px_rgba(176,137,104,0.15)] border border-brand-beige/50">
+      <div className="w-full max-w-lg bg-white rounded-2xl shadow-[0_8px_30px_rgba(196,146,122,0.15)] border border-brand-beige/50">
         <div className="px-6 py-8 sm:px-8">
           <div className="text-center mb-8">
             <h2 className="text-3xl font-display tracking-wide mb-2 text-stone-800">Invitation Links</h2>
