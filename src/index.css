@@ -12,6 +12,18 @@
   --color-brand-mocha: #4A3542; /* Soft plum for text */
   --color-brand-sand: #F2E2E5; /* Petal Pink */
 
+  /* Pastel accents */
+  --color-pastel-peach: #FFE3D3;
+  --color-pastel-mint: #DDF3E8;
+  --color-pastel-lavender: #ECE3F7;
+  --color-pastel-sky: #DCEBF8;
+  --color-pastel-butter: #FFF4D6;
+  --color-pastel-rose: #FBE0E8;
+  --color-accent-coral: #E8897A;
+  --color-accent-lilac: #9C82C4;
+  --color-accent-teal: #5FA89A;
+  --color-accent-sky: #6F9FCB;
+
   --font-serif: "Cormorant Garamond", serif;
   --font-display: "Great Vibes", cursive;
   --font-sans: "Inter", sans-serif;
@@ -82,4 +94,10 @@ html, body {
 .hover\:bg-stone-800:hover,
 .hover\:bg-stone-900:hover {
   background-color: #74475A !important;
+}
+
+/* Rainbow pastel divider used between sections */
+.pastel-ribbon {
+  height: 4px;
+  background: linear-gradient(90deg, #FBE0E8, #FFE3D3, #FFF4D6, #DDF3E8, #DCEBF8, #ECE3F7, #FBE0E8);
 }

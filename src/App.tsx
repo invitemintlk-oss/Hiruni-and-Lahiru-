@@ -80,23 +80,25 @@ export default function App() {
 
       <Hero />
       
-      <div className="py-24 sm:py-32 bg-gradient-to-b from-brand-ivory via-white to-brand-ivory relative">
+      
+      <div className="pastel-ribbon" />
+      <div className="py-24 sm:py-32 bg-gradient-to-b from-pastel-rose via-white to-pastel-peach relative">
         <CoupleDetails />
       </div>
 
-      <div className="py-24 sm:py-32 bg-white relative">
+      <div className="py-24 sm:py-32 bg-gradient-to-b from-pastel-peach via-pastel-butter/60 to-white relative">
         <CeremonyDetails />
       </div>
 
-      <div className="py-24 sm:py-32 bg-gradient-to-b from-white via-brand-champagne/30 to-brand-ivory relative">
+      <div className="py-24 sm:py-32 bg-gradient-to-b from-white via-pastel-mint/70 to-pastel-sky relative">
         <Location />
       </div>
 
-      <div className="py-24 sm:py-32 bg-brand-ivory relative">
+      <div className="py-24 sm:py-32 bg-gradient-to-b from-pastel-sky via-pastel-lavender to-pastel-lavender relative">
         <Timeline />
       </div>
 
-      <div className="py-24 sm:py-32 bg-gradient-to-b from-white to-brand-ivory relative">
+      <div className="py-24 sm:py-32 bg-gradient-to-b from-pastel-lavender via-pastel-rose to-pastel-peach relative">
           <div className="max-w-6xl mx-auto px-6 mb-16 text-center">
             <span className="text-brand-beige-deep uppercase tracking-[0.4em] text-[10px] sm:text-[11px] font-bold drop-shadow-sm">
               The Wait Is Almost Over
@@ -105,16 +107,17 @@ export default function App() {
           <Countdown targetDate={weddingDate} />
       </div>
 
-      <div className="py-24 sm:py-32 bg-brand-ivory relative">
+      <div className="py-24 sm:py-32 bg-gradient-to-br from-pastel-peach via-pastel-butter to-pastel-mint relative">
         <RSVPForm />
       </div>
 
-      <div className="py-24 sm:py-32 bg-gradient-to-b from-brand-ivory to-white relative mt-10">
+      <div className="py-24 sm:py-32 bg-gradient-to-b from-pastel-mint via-pastel-sky to-pastel-lavender relative">
         <WishesSection />
       </div>
 
       {/* Elegant Footer Signature */}
-      <footer className="py-12 bg-white border-t border-brand-beige/20 text-center relative overflow-hidden mt-10">
+      <div className="pastel-ribbon" />
+      <footer className="py-12 bg-gradient-to-r from-pastel-rose via-pastel-lavender to-pastel-sky text-center relative overflow-hidden">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-brand-beige/10 blur-[80px] rounded-full pointer-events-none" />
         <Heart className="w-6 h-6 mx-auto mb-6 text-brand-beige-deep fill-brand-beige/20" />
         <p className="font-display text-4xl sm:text-5xl text-stone-800 mb-2">{WEDDING.bride.name} &&nbsp;{WEDDING.groom.name}</p>

@@ -30,6 +30,7 @@ export const Hero: React.FC = () => {
         {/* Soft elegant gradient overlays to ensure text readability & premium feel */}
         <div className="absolute inset-0 bg-gradient-to-t from-brand-ivory via-brand-ivory/50 to-brand-ivory/80" />
         <div className="absolute inset-0 bg-gradient-to-b from-brand-beige-deep/30 via-transparent to-brand-beige/20 mix-blend-overlay" />
+        <div className="absolute inset-0 bg-gradient-to-br from-pastel-rose/40 via-pastel-butter/20 to-pastel-lavender/40" />
       </motion.div>
 
       {/* Persistent subtle falling petals in background */}
